@@ -1,0 +1,16 @@
+{
+  "name": "POP717 Hub – pop717game.cv",
+  "short_name": "POP717",
+  "description": "POP717 app download, login, register, gift codes, deposit & withdrawal, 2,785+ games, live casino, and agent rewards program.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#0B3A7A",
+  "icons": [
+    {
+      "src": "/assets/aistudio/20261228_122803_47bed763.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
