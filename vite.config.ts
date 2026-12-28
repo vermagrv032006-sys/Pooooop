@@ -90,7 +90,7 @@ export default defineConfig(() => {
               breadcrumbSchema
             )}</script>`;
 
-            const noscriptHtml = `<noscript><main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.6"><h1>${safeHeading}</h1><p>${safeSummary}</p><p><a href="/">POP717 Home</a> | <a href="/app-download">App Download</a> | <a href="/login">Login</a> | <a href="/register">Register</a> | <a href="/gift-code">Gift Code</a> | <a href="/deposit-withdrawal">Deposit &amp; Withdrawal</a> | <a href="/live-casino">Live Casino</a> | <a href="/agent">Agent Program</a> | <a href="/customer-care">Customer Care</a> | <a href="/all-apps">All Apps</a> | <a href="/vivi-win-game-download">Vivi Win Download</a> | <a href="/vivi-win-login-register">Vivi Win Login</a> | <a href="/blog">Blog</a></p></main></noscript>`;
+            const noscriptHtml = `<noscript><main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.6"><h1>${safeHeading}</h1><p>${safeSummary}</p><p><a href="/">POP717 Home</a> | <a href="/app-download">App Download</a> | <a href="/login">Login</a> | <a href="/register">Register</a> | <a href="/gift-code">Gift Code</a> | <a href="/deposit-withdrawal">Deposit &amp; Withdrawal</a> | <a href="/live-casino">Live Casino</a> | <a href="/agent">Agent Program</a> | <a href="/customer-care">Customer Care</a> | <a href="/all-apps">All Apps</a> | <a href="/blog">Blog</a></p></main></noscript>`;
 
             let html = template
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)

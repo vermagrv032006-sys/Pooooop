@@ -16,7 +16,7 @@ import {
 
 const FAQS: FaqItem[] = [
   {
-    question: 'Are POP717, DM Play, 51 Game, S1 Game, Roxi/Raxi Win, and Vivi Win the same app?',
+    question: 'Are POP717, DM Play, 51 Game, S1 Game, and Roxi/Raxi Win the same app?',
     plainAnswer: 'No. Each operates its own domain, account database, and lobby layout. An account or balance created on one platform does not carry over to another.',
     answer: 'No. Each operates its own domain, account database, and lobby layout. An account or balance created on one platform does not carry over to another.',
   },
@@ -41,8 +41,8 @@ export function AllAppsPage() {
       <HeroBanner
         showLogo
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'All Apps' }]}
-        title="All Apps: POP717, DM Play, 51 Game & Vivi Win"
-        subtitle="Side-by-side overview of POP717, DM Play, 51 Game, S1 Game, Roxi/Raxi Win, and Vivi Win covering game focus, catalog size, login method, and language support."
+        title="All Apps: POP717 Compared With Similar Apps"
+        subtitle="Side-by-side overview of POP717, DM Play, 51 Game, S1 Game, and Roxi/Raxi Win covering game focus, catalog size, login method, and language support."
         meta={`Updated ${LAST_UPDATED} · 18+ only`}
       />
 
@@ -50,7 +50,7 @@ export function AllAppsPage() {
         <section aria-labelledby="comparison-table" className="space-y-4">
           <SectionHeading number="01" id="comparison-table" title="Side-by-Side Comparison" />
           <DataTable
-            caption="Comparison of POP717 with DM Play, 51 Game, S1 Game, Roxi/Raxi Win, and Vivi Win"
+            caption="Comparison of POP717 with DM Play, 51 Game, S1 Game, and Roxi/Raxi Win"
             headers={['App', 'Primary focus', 'Catalog', 'Login', 'Languages']}
             rows={APP_COMPARISON.map((a) => [a.app, a.focus, a.catalog, a.login, a.languages])}
           />
@@ -61,22 +61,6 @@ export function AllAppsPage() {
             </Link>
             .
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <Link
-              to="/vivi-win-game-download"
-              className="card-lift rounded-xl border border-slate-200 bg-white p-5 hover:border-[#0D6EBD]"
-            >
-              <p className="text-base font-extrabold text-[#0B3A7A]">Vivi Win Game Download</p>
-              <p className="mt-1 text-sm text-slate-600">App install, bonus rules &amp; side-by-side POP717 comparison</p>
-            </Link>
-            <Link
-              to="/vivi-win-login-register"
-              className="card-lift rounded-xl border border-slate-200 bg-white p-5 hover:border-[#0D6EBD]"
-            >
-              <p className="text-base font-extrabold text-[#0B3A7A]">Vivi Win Login &amp; Register</p>
-              <p className="mt-1 text-sm text-slate-600">Sign-in walkthrough, invite code entry, OTP &amp; password fixes</p>
-            </Link>
-          </div>
         </section>
       </RevealSection>
 
@@ -99,7 +83,7 @@ export function AllAppsPage() {
             caption="Key selection factors"
             headers={['Factor', 'What to verify']}
             rows={[
-              ['Login type', 'POP717 uses username + password; most WinGo-style apps (DM Play, 51 Game, Roxi/Raxi Win, Vivi Win) use phone number + password.'],
+              ['Login type', 'POP717 uses username + password; most WinGo-style apps (DM Play, 51 Game, Roxi/Raxi Win) use phone number + password.'],
               ['Catalog depth', 'POP717 lists 2,785+ games across 24 external studios, broader for slots and live tables than lottery-only apps.'],
               ['Separate wallets', 'Never reuse passwords across multiple apps, and track your combined monthly spend in one place.'],
             ]}

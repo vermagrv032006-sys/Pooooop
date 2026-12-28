@@ -41,8 +41,6 @@ export const MOBILE_EXTRA_NAV = [
   { label: 'Home', to: '/' },
   { label: 'Agent Program', to: '/agent' },
   { label: 'Customer Care', to: '/customer-care' },
-  { label: 'Vivi Win Download', to: '/vivi-win-game-download' },
-  { label: 'Vivi Win Login', to: '/vivi-win-login-register' },
   { label: 'Blog & Guides', to: '/blog' },
 ] as const;
 
@@ -89,7 +87,7 @@ export const EXPLORE_CARDS = [
   },
   {
     title: 'All Apps',
-    subtitle: 'POP717, DM Play, 51 Game, Vivi Win & more',
+    subtitle: 'POP717, DM Play, 51 Game, S1 Game & Raxi Win',
     to: '/all-apps',
   },
 ] as const;
@@ -108,8 +106,6 @@ export const FOOTER_COLUMNS = {
     { label: 'POP717 Agent', to: '/agent' },
     { label: 'POP717 Customer Care', to: '/customer-care' },
     { label: 'All Apps', to: '/all-apps' },
-    { label: 'Vivi Win Download', to: '/vivi-win-game-download' },
-    { label: 'Vivi Win Login', to: '/vivi-win-login-register' },
     { label: 'Blog & Guides', to: '/blog' },
   ],
   legal: [
@@ -395,15 +391,6 @@ export const APP_COMPARISON = [
     login: 'Phone number + Password',
     currency: 'INR (₹)',
     languages: 'English',
-    platform: 'Web & Android APK',
-  },
-  {
-    app: 'Vivi Win',
-    focus: 'WinGo, K3, 5D, Slots & Sports',
-    catalog: 'Lottery + third-party slots',
-    login: 'Phone number + Password',
-    currency: 'INR (₹)',
-    languages: 'English & Hindi',
     platform: 'Web & Android APK',
   },
 ] as const;

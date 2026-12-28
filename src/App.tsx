@@ -11,7 +11,6 @@ import { LiveCasinoPage } from './pages/LiveCasinoPage';
 import { AgentPage } from './pages/AgentPage';
 import { CustomerCarePage } from './pages/CustomerCarePage';
 import { AllAppsPage } from './pages/AllAppsPage';
-import { ViviWinDownloadPage, ViviWinLoginPage } from './pages/ViviWinPages';
 import { BlogListPage, BlogPostPage } from './pages/BlogPages';
 import {
   AboutPage,
@@ -76,8 +75,6 @@ export function App() {
             <Route path="/agent" element={<AgentPage />} />
             <Route path="/customer-care" element={<CustomerCarePage />} />
             <Route path="/all-apps" element={<AllAppsPage />} />
-            <Route path="/vivi-win-game-download" element={<ViviWinDownloadPage />} />
-            <Route path="/vivi-win-login-register" element={<ViviWinLoginPage />} />
             <Route path="/blog" element={<BlogListPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/about" element={<AboutPage />} />

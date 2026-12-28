@@ -40,7 +40,7 @@ export function AboutPage() {
           <p>
             {SITE_NAME} ({SITE_DOMAIN}) is an <strong className="text-slate-900">independent informational website</strong>.
             We do not own, operate, or process deposits or withdrawals for POP717, DM Play, 51 Game, S1 Game, Roxi/Raxi
-            Win, Vivi Win, or any third-party gaming platform.
+            Win, or any third-party gaming platform.
           </p>
         </section>
         <section className="space-y-2.5">

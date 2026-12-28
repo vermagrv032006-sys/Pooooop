@@ -102,14 +102,18 @@ export function AnimatedStat({
   return (
     <div
       ref={ref}
-      className="card-lift rounded-xl border border-slate-200 bg-white px-4 py-5 text-center"
+      className="card-lift relative overflow-hidden rounded-xl border border-slate-200/90 bg-white px-4 py-5 text-center shadow-sm"
     >
-      <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0D6EBD] tabular-nums">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0D6EBD] via-[#7C3AED] to-[#F59E0B]"
+      />
+      <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-[#0B3A7A] to-[#0D6EBD] bg-clip-text text-transparent tabular-nums">
         {prefix}
         {display.toLocaleString('en-IN')}
         {suffix}
       </p>
-      <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">{label}</p>
+      <p className="mt-1 text-xs sm:text-sm font-semibold text-slate-600">{label}</p>
     </div>
   );
 }
@@ -216,9 +220,9 @@ interface SectionHeadingProps {
 export function SectionHeading({ number, title, id, subtitle }: SectionHeadingProps) {
   return (
     <div id={id} className="mb-5 scroll-mt-24">
-      <div className="flex items-baseline gap-3">
+      <div className="flex items-center gap-3">
         {number && (
-          <span className="font-display text-sm font-extrabold tracking-tight text-[#B45309] tabular-nums shrink-0">
+          <span className="inline-flex h-7 min-w-[30px] items-center justify-center rounded-lg bg-gradient-to-br from-[#0B3A7A] to-[#6D28D9] px-1.5 font-display text-xs font-black tracking-tight text-amber-300 shadow-sm tabular-nums shrink-0">
             {number}
           </span>
         )}
@@ -226,8 +230,12 @@ export function SectionHeading({ number, title, id, subtitle }: SectionHeadingPr
           {title}
         </h2>
       </div>
+      <div
+        aria-hidden="true"
+        className="mt-2 h-[3px] w-12 rounded-full bg-gradient-to-r from-[#0D6EBD] via-[#7C3AED] to-[#F59E0B]"
+      />
       {subtitle && (
-        <p className="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 max-w-2xl">
+        <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 max-w-2xl">
           {subtitle}
         </p>
       )}

@@ -73,21 +73,39 @@ export function Layout({ children }: LayoutProps) {
       {/* Clean single-row header matching competitor POP717 layout */}
       <header className="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
         <div className="mx-auto flex h-full max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Brand wordmark with real POP717 logo */}
+          {/* Premium POP717 brand lockup */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0B3A7A] whitespace-nowrap shrink-0 group"
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
             aria-label={`${SITE_NAME} home`}
           >
-            <img
-              src={ASSETS.logo}
-              alt="POP717 logo"
-              width={36}
-              height={36}
-              referrerPolicy="no-referrer"
-              className="h-9 w-9 rounded-lg object-cover border border-amber-400/70 shadow-sm transition-transform duration-200 group-hover:scale-105"
-            />
-            <span className="text-[19px]">POP717</span>
+            <span className="relative flex items-center justify-center shrink-0">
+              <span
+                aria-hidden="true"
+                className="animate-ambient-glow absolute -inset-0.5 rounded-xl bg-gradient-to-tr from-purple-600 via-amber-400 to-sky-500 blur-[4px] opacity-70"
+              />
+              <img
+                src={ASSETS.logo}
+                alt="POP717 logo"
+                width={38}
+                height={38}
+                referrerPolicy="no-referrer"
+                className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-[10px] object-cover border border-amber-300 shadow-sm transition-transform duration-200 group-hover:scale-105"
+              />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[20px] sm:text-[22px] font-black tracking-tight flex items-baseline">
+                <span className="bg-gradient-to-r from-[#0B3A7A] via-[#4C1D95] to-[#7C3AED] bg-clip-text text-transparent">
+                  POP
+                </span>
+                <span className="bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24] bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(180,83,9,0.2)]">
+                  717
+                </span>
+              </span>
+              <span className="mt-0.5 text-[9px] font-extrabold tracking-[0.22em] text-purple-700/80 uppercase">
+                Gaming Hub
+              </span>
+            </span>
           </Link>
 
           {/* Primary desktop links */}
@@ -204,16 +222,32 @@ export function Layout({ children }: LayoutProps) {
         <div className="mx-auto max-w-[1120px] px-4 sm:px-6 py-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-4 space-y-3">
-              <Link to="/" className="inline-flex items-center gap-2.5 text-white font-extrabold text-lg">
-                <img
-                  src={ASSETS.logo}
-                  alt="POP717 logo"
-                  width={36}
-                  height={36}
-                  referrerPolicy="no-referrer"
-                  className="h-9 w-9 rounded-lg object-cover border border-amber-400/60"
-                />
-                <span>POP717 Hub</span>
+              <Link to="/" className="inline-flex items-center gap-3 group">
+                <span className="relative flex items-center justify-center shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -inset-0.5 rounded-xl bg-gradient-to-tr from-purple-500 via-amber-400 to-sky-400 blur-[4px] opacity-65"
+                  />
+                  <img
+                    src={ASSETS.logo}
+                    alt="POP717 logo"
+                    width={40}
+                    height={40}
+                    referrerPolicy="no-referrer"
+                    className="relative h-10 w-10 rounded-[10px] object-cover border border-amber-300/90 transition-transform duration-200 group-hover:scale-105"
+                  />
+                </span>
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-[22px] font-black tracking-tight flex items-baseline">
+                    <span className="text-white">POP</span>
+                    <span className="bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#FDE68A] bg-clip-text text-transparent">
+                      717
+                    </span>
+                  </span>
+                  <span className="mt-0.5 text-[9px] font-extrabold tracking-[0.22em] text-amber-300/90 uppercase">
+                    Gaming Hub
+                  </span>
+                </span>
               </Link>
               <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
                 <span className="text-slate-200 font-semibold">{SITE_DOMAIN}</span> — POP717 app download, login,

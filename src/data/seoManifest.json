@@ -126,46 +126,16 @@
   },
   {
     "path": "/all-apps",
-    "title": "All Apps – POP717, DM Play, 51 Game, Raxi Win & Vivi Win",
-    "description": "Side-by-side comparison of POP717, DM Play, 51 Game, S1 Game, Roxi/Raxi Win, and Vivi Win: home screen layout, login method, game catalog, and languages.",
+    "title": "All Apps – POP717, DM Play, 51 Game & Raxi Win",
+    "description": "Side-by-side comparison of POP717, DM Play, 51 Game, S1 Game, and Roxi/Raxi Win: home screen layout, login method, game catalog, and languages.",
     "priority": "0.8",
     "changefreq": "weekly",
     "ogType": "article",
-    "heading": "All Apps: POP717, DM Play, 51 Game & Vivi Win",
-    "summary": "Side-by-side comparison of POP717, DM Play, 51 Game, S1 Game, Roxi/Raxi Win, and Vivi Win across catalog size, login style, languages, and screen layouts.",
+    "heading": "All Apps: POP717 Compared With Similar Apps",
+    "summary": "Side-by-side comparison of POP717, DM Play, 51 Game, S1 Game, and Roxi/Raxi Win across catalog size, login style, languages, and screen layouts.",
     "breadcrumbs": [
       { "name": "Home", "path": "/" },
       { "name": "All Apps", "path": "/all-apps" }
-    ]
-  },
-  {
-    "path": "/vivi-win-game-download",
-    "title": "Vivi Win Game Download: App, Login, Register & Bonus Guide",
-    "description": "Complete Vivi Win game download guide for Android APK & iPhone Safari, login & register steps, WinGo/K3/5D rooms, bonus rules, and comparison with POP717.",
-    "priority": "0.8",
-    "changefreq": "weekly",
-    "ogType": "article",
-    "heading": "Vivi Win Game Download: App, Login, Register & Bonus Guide",
-    "summary": "Install Vivi Win safely on Android and iPhone, check WinGo/K3/5D lobbies, review bonus turnover rules, and compare Vivi Win with POP717.",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "All Apps", "path": "/all-apps" },
-      { "name": "Vivi Win Game Download", "path": "/vivi-win-game-download" }
-    ]
-  },
-  {
-    "path": "/vivi-win-login-register",
-    "title": "Vivi Win Login & Register: Sign In, Invite Code & Fixes",
-    "description": "Step-by-step Vivi Win login and registration guide: phone number sign-in, invite code entry, OTP & password recovery fixes, and account security tips.",
-    "priority": "0.8",
-    "changefreq": "weekly",
-    "ogType": "article",
-    "heading": "Vivi Win Login & Register: Sign In, Invite Code & Fixes",
-    "summary": "Fix Vivi Win login errors, set up a new account with phone number and invite code, reset passwords safely, and avoid clone links.",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "All Apps", "path": "/all-apps" },
-      { "name": "Vivi Win Login & Register", "path": "/vivi-win-login-register" }
     ]
   },
   {
