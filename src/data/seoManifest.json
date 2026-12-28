@@ -2,10 +2,12 @@
   {
     "path": "/",
     "title": "POP717 – App Download, Login, Gift Code & Games 2026",
-    "description": "POP717 on pop717game.cv: Android APK & iPhone app download, login, register, signup bonus up to ₹999, gift codes, deposit & withdrawal, 2,785+ games & agent rewards.",
+    "description": "POP717 on pop717game.cv: Android APK & iPhone download, login, register, ₹999 signup bonus, gift codes, 2,785+ games, live casino & agent rewards.",
     "priority": "1.0",
     "changefreq": "daily",
     "ogType": "website",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 official logo",
     "heading": "POP717: App Download, Login, Gift Code & Games",
     "summary": "POP717 slots and live-casino app covering 2,785 games from 24 studios, 138 live dealer tables, Android APK & iPhone setup, username login, gift codes, deposit & withdrawal, and agent rewards.",
     "breadcrumbs": [
@@ -19,6 +21,8 @@
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-home_9b35b437.webp",
+    "ogImageAlt": "POP717 home screen with official Download our APP bar",
     "heading": "POP717 App Download: Android APK & iPhone Guide",
     "summary": "Install POP717 on Android and iOS devices, check APK safety, and fix common installation errors.",
     "breadcrumbs": [
@@ -33,6 +37,8 @@
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-home_9b35b437.webp",
+    "ogImageAlt": "POP717 Welcome bar and Login button",
     "heading": "POP717 Login: Username Sign In & Recovery",
     "summary": "Locate the Welcome bar Login button, understand username rules, recover passwords via Forgot Password, and protect your POP717 account.",
     "breadcrumbs": [
@@ -42,13 +48,15 @@
   },
   {
     "path": "/register",
-    "title": "POP717 Register – Create Account & First 10 Minutes",
-    "description": "How to register a POP717 account step by step: choosing a permanent username, entering an invite code, switching to Hindi, and claiming your welcome bonus.",
+    "title": "POP717 Register Now – ₹999 Bonus & Account Setup",
+    "description": "POP717 Register Now guide: signup bonus up to ₹999, 10% extra agent bonus, ₹60,000 daily salary, permanent username setup & first 10 minutes checklist.",
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
-    "heading": "POP717 Register: Account Setup & First 10 Minutes",
-    "summary": "Create a POP717 username and password, enter an optional invite code, toggle English/Hindi, and check your first Events bonus.",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 Register Now bonus guide emblem",
+    "heading": "POP717 Register Now: Bonus Guide & Account Setup",
+    "summary": "Create a POP717 username and password, enter an optional invite code, review signup bonus up to ₹999, and explore POP717 agent rewards.",
     "breadcrumbs": [
       { "name": "Home", "path": "/" },
       { "name": "Register", "path": "/register" }
@@ -61,6 +69,8 @@
     "priority": "0.9",
     "changefreq": "daily",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-events_e8df49c4.webp",
+    "ogImageAlt": "POP717 Events screen showing VIP, History, and Pending tabs",
     "heading": "POP717 Gift Code, Signup Bonus & Events",
     "summary": "Redeem POP717 gift codes, read the VIP, History, and Pending tabs in Events, verify play-through requirements, and avoid scam codes.",
     "breadcrumbs": [
@@ -75,6 +85,8 @@
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-vip_b6aac72b.webp",
+    "ogImageAlt": "POP717 Mine wallet with Deposit and Withdraw buttons",
     "heading": "POP717 Deposit & Withdrawal: Wallet Guide",
     "summary": "Manage the POP717 rupee wallet inside Mine, check turnover before requesting a payout, track My Orders, and fix common delays.",
     "breadcrumbs": [
@@ -89,6 +101,8 @@
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-game-king-777_e5639655.webp",
+    "ogImageAlt": "King-777 featured slot game on POP717",
     "heading": "POP717 Live Casino & 2,785+ Games Directory",
     "summary": "Searchable breakdown of all 24 POP717 game studios, live dealer tables, crash games, Indian card rooms, and featured slot titles.",
     "breadcrumbs": [
@@ -99,10 +113,12 @@
   {
     "path": "/agent",
     "title": "POP717 Agent Program – Daily Salary, VIP & Rewards Posters",
-    "description": "Official POP717 Agent Rewards Program charts: Daily Salary up to ₹60,000, Weekly & Monthly 3-Deposit up to ₹10 Lakh, VIP levels 1–11, 10% extra bonus & lottery jackpot.",
+    "description": "POP717 Agent Rewards Program: Daily Salary up to ₹60,000, Weekly & Monthly 3-Deposit up to ₹10 Lakh, VIP 1–11, 10% extra bonus & ₹250,000 jackpot.",
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/20261228_115324_25c3b7aa.jpg",
+    "ogImageAlt": "POP717 Agent Rewards Program master chart",
     "heading": "POP717 Agent Rewards Program",
     "summary": "All POP717 Agent reward posters and tables: Daily Salary, Weekly & Monthly 3-Deposit bonuses, Agent VIP levels 1–11, Invitation & Partner rewards, Extra 10% bonus, and Lucky Lottery.",
     "breadcrumbs": [
@@ -117,6 +133,8 @@
     "priority": "0.8",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-vip_b6aac72b.webp",
+    "ogImageAlt": "POP717 Support and Security Center inside Mine",
     "heading": "POP717 Customer Care & Security Center",
     "summary": "In-app support walkthrough, preparation checklist for deposit or login tickets, password security, and how to recognize fake support accounts.",
     "breadcrumbs": [
@@ -131,6 +149,8 @@
     "priority": "0.8",
     "changefreq": "weekly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 comparison guide logo",
     "heading": "All Apps: POP717 Compared With Similar Apps",
     "summary": "Side-by-side comparison of POP717, DM Play, 51 Game, S1 Game, and Roxi/Raxi Win across catalog size, login style, languages, and screen layouts.",
     "breadcrumbs": [
@@ -145,6 +165,8 @@
     "priority": "0.8",
     "changefreq": "weekly",
     "ogType": "website",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 Blog and Player Guides",
     "heading": "POP717 Blog & Player Guides",
     "summary": "In-depth tutorials, safety explainers, and comparisons published on pop717game.cv.",
     "breadcrumbs": [
@@ -159,6 +181,8 @@
     "priority": "0.7",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-game-c-88-diamond_103ff584.webp",
+    "ogImageAlt": "C-88 Diamond slot game on POP717",
     "heading": "Colour Trading vs Casino Apps: How They Differ",
     "summary": "Comparing quick colour-prediction rounds with multi-studio slots, live dealer tables, and crash games on POP717.",
     "breadcrumbs": [
@@ -174,6 +198,8 @@
     "priority": "0.7",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/20261228_115336_2c2245d6.jpg",
+    "ogImageAlt": "POP717 Daily Salary System chart",
     "heading": "POP717 Agent Daily Salary Explained (2026 Rules)",
     "summary": "Plain-language guide to POP717’s daily agent salary tiers, qualifying team members, first-deposit ratio, and claim rules.",
     "breadcrumbs": [
@@ -189,6 +215,8 @@
     "priority": "0.7",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-menu_b6a82e56.webp",
+    "ogImageAlt": "POP717 side menu showing official Gift Code card",
     "heading": "How to Spot Fake POP717 Gift Code & APK Sites",
     "summary": "Practical security checklist to avoid counterfeit APK files, phishing login clones, and fake gift code sellers.",
     "breadcrumbs": [
@@ -204,6 +232,8 @@
     "priority": "0.7",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-vip_b6aac72b.webp",
+    "ogImageAlt": "POP717 Mine balance and Withdraw screen",
     "heading": "Understanding Play-Through Before Withdrawing",
     "summary": "Simple rupee examples showing how 1x and 3x wagering requirements work on POP717 deposits, bonuses, and agent rewards.",
     "breadcrumbs": [
@@ -219,6 +249,8 @@
     "priority": "0.7",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/pop-home_9b35b437.webp",
+    "ogImageAlt": "POP717 mobile home interface",
     "heading": "POP717 Hindi & English Switch: Quick Interface Tour",
     "summary": "Step-by-step instructions to switch POP717 between English and Hindi plus a quick tour of the main menu labels.",
     "breadcrumbs": [
@@ -234,6 +266,8 @@
     "priority": "0.6",
     "changefreq": "monthly",
     "ogType": "website",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 Hub logo",
     "heading": "About pop717game.cv",
     "summary": "Information hub helping adult Indian readers understand POP717 app download, login, gift codes, wallet steps, and customer care.",
     "breadcrumbs": [
@@ -248,6 +282,8 @@
     "priority": "0.6",
     "changefreq": "monthly",
     "ogType": "website",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "Contact POP717 Hub",
     "heading": "Contact pop717game.cv",
     "summary": "Send feedback, report outdated details, or request a correction.",
     "breadcrumbs": [
@@ -262,6 +298,8 @@
     "priority": "0.7",
     "changefreq": "monthly",
     "ogType": "article",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "Responsible Gaming on POP717 Hub",
     "heading": "Responsible Gaming: Limits & Free Help",
     "summary": "Practical limits, self-check warning signs, and free confidential support numbers in India including Tele-MANAS 14416.",
     "breadcrumbs": [
@@ -276,6 +314,8 @@
     "priority": "0.5",
     "changefreq": "yearly",
     "ogType": "website",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 Hub Privacy Policy",
     "heading": "Privacy Policy",
     "summary": "How pop717game.cv respects reader privacy, uses minimal technical cookies, and links to third-party resources.",
     "breadcrumbs": [
@@ -290,6 +330,8 @@
     "priority": "0.5",
     "changefreq": "yearly",
     "ogType": "website",
+    "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
+    "ogImageAlt": "POP717 Hub Terms and Conditions",
     "heading": "Terms & Conditions",
     "summary": "Informational disclaimer, third-party platform notice, age requirement (18+), and usage terms for pop717game.cv.",
     "breadcrumbs": [

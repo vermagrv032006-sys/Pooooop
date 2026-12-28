@@ -11,6 +11,8 @@ interface SeoManifestEntry {
   priority: string;
   changefreq: string;
   ogType: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   heading: string;
   summary: string;
   breadcrumbs: {name: string; path: string}[];
@@ -22,6 +24,68 @@ function escapeHtml(value: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+const ROUTE_IMAGES: Record<string, {loc: string; title: string}[]> = {
+  '/': [
+    {loc: '/assets/aistudio/20261228_122803_47bed763.jpg', title: 'POP717 Official Logo'},
+    {loc: '/assets/aistudio/pop-home_9b35b437.webp', title: 'POP717 Home Screen'},
+    {loc: '/assets/aistudio/pop-game-c-88-diamond_103ff584.webp', title: 'C-88 Diamond Slot on POP717'},
+    {loc: '/assets/aistudio/pop-game-wild-koi_cc71bd42.webp', title: 'Wild Koi Game on POP717'},
+    {loc: '/assets/aistudio/pop-game-king-777_e5639655.webp', title: 'King-777 Slot on POP717'},
+    {loc: '/assets/aistudio/pop-game-gold-panda_c4169c1b.webp', title: 'Gold Panda Slot on POP717'},
+  ],
+  '/app-download': [
+    {loc: '/assets/aistudio/pop-home_9b35b437.webp', title: 'POP717 Official App Install Bar'},
+  ],
+  '/login': [
+    {loc: '/assets/aistudio/pop-home_9b35b437.webp', title: 'POP717 Login Button on Welcome Bar'},
+  ],
+  '/gift-code': [
+    {loc: '/assets/aistudio/pop-menu_b6a82e56.webp', title: 'POP717 Side Menu Gift Code'},
+    {loc: '/assets/aistudio/pop-events_e8df49c4.webp', title: 'POP717 Events Bonus Tabs'},
+  ],
+  '/deposit-withdrawal': [
+    {loc: '/assets/aistudio/pop-vip_b6aac72b.webp', title: 'POP717 Mine Deposit and Withdraw Wallet'},
+  ],
+  '/live-casino': [
+    {loc: '/assets/aistudio/pop-game-c-88-diamond_103ff584.webp', title: 'C-88 Diamond Slot'},
+    {loc: '/assets/aistudio/pop-game-wild-koi_cc71bd42.webp', title: 'Wild Koi Fishing Game'},
+    {loc: '/assets/aistudio/pop-game-king-777_e5639655.webp', title: 'King-777 Royal Slot'},
+    {loc: '/assets/aistudio/pop-game-gold-panda_c4169c1b.webp', title: 'Gold Panda Fortune Slot'},
+  ],
+  '/agent': [
+    {loc: '/assets/aistudio/20261228_115324_25c3b7aa.jpg', title: 'POP717 Agent Rewards Program Master Chart'},
+    {loc: '/assets/aistudio/20261228_115336_2c2245d6.jpg', title: 'POP717 Daily Salary System Chart'},
+    {loc: '/assets/aistudio/20261228_115337_acb44a71.jpg', title: 'POP717 Extra Bonus 10% Agent Banner'},
+    {loc: '/assets/aistudio/20261228_115339_72871bf1.jpg', title: 'POP717 Agent Weekly 3-Deposit Reward Chart'},
+    {loc: '/assets/aistudio/20261228_115341_c4034d31.jpg', title: 'POP717 Agent Monthly 3-Deposit Reward Chart'},
+    {loc: '/assets/aistudio/20261228_115342_2d7f3843.jpg', title: 'POP717 Agent VIP Rewards Chart'},
+  ],
+};
+
+function buildSitemapXml(siteUrl: string, routes: SeoManifestEntry[], lastmod: string): string {
+  const urlEntries = routes.map((r) => {
+    const loc = `${siteUrl}${r.path === '/' ? '/' : r.path}`;
+    const imgs = ROUTE_IMAGES[r.path] ?? [];
+    const imgTags = imgs
+      .map(
+        (img) =>
+          `\n    <image:image><image:loc>${siteUrl}${img.loc}</image:loc><image:title>${escapeHtml(
+            img.title
+          )}</image:title></image:image>`
+      )
+      .join('');
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>${imgTags}\n  </url>`;
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...urlEntries,
+    '</urlset>',
+    '',
+  ].join('\n');
 }
 
 export default defineConfig(() => {
@@ -47,8 +111,9 @@ export default defineConfig(() => {
         },
       },
       // Pre-renders one static HTML entry per SEO route with tailored title,
-      // meta description, canonical, OpenGraph, Twitter, BreadcrumbList JSON-LD,
-      // and <noscript> summary so every route returns HTTP 200 with crawlable SEO.
+      // meta description, canonical, hreflang, per-route OpenGraph/Twitter image,
+      // WebPage + BreadcrumbList + Article/SoftwareApplication JSON-LD, and rich
+      // crawlable <noscript> internal link graph across all 21 POP717 pages.
       {
         name: 'prerender-seo-routes',
         apply: 'build',
@@ -57,7 +122,10 @@ export default defineConfig(() => {
             return;
           }
           const siteUrl = 'https://pop717game.cv';
+          const today = '2026-12-28';
+          const defaultImg = '/assets/aistudio/20261228_122803_47bed763.jpg';
           const distDir = path.resolve(__dirname, 'dist');
+          const publicDir = path.resolve(__dirname, 'public');
           const baseHtmlPath = path.join(distDir, 'index.html');
           const manifestPath = path.resolve(__dirname, 'src/data/seoManifest.json');
 
@@ -68,29 +136,104 @@ export default defineConfig(() => {
           const template = fs.readFileSync(baseHtmlPath, 'utf-8');
           const routes = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as SeoManifestEntry[];
 
+          // Full internal link nav rendered inside static <noscript> so crawlers discover every route on pass 1
+          const allLinksHtml = routes
+            .map(
+              (r) =>
+                `<a href="${r.path}" style="margin-right:12px;display:inline-block">${escapeHtml(
+                  r.breadcrumbs[r.breadcrumbs.length - 1]?.name ?? r.heading
+                )}</a>`
+            )
+            .join('');
+
           for (const route of routes) {
             const canonical = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
             const safeTitle = escapeHtml(route.title);
             const safeDesc = escapeHtml(route.description);
             const safeHeading = escapeHtml(route.heading);
             const safeSummary = escapeHtml(route.summary);
+            const ogImgUrl = `${siteUrl}${route.ogImage ?? defaultImg}`;
+            const ogImgAlt = escapeHtml(route.ogImageAlt ?? `${route.heading} – POP717`);
 
-            const breadcrumbSchema = {
+            const graph: Record<string, unknown>[] = [
+              {
+                '@type': 'WebPage',
+                '@id': `${canonical}#webpage`,
+                url: canonical,
+                name: route.title,
+                description: route.description,
+                inLanguage: 'en-IN',
+                datePublished: today,
+                dateModified: today,
+                isPartOf: {'@id': `${siteUrl}/#website`},
+                primaryImageOfPage: {
+                  '@type': 'ImageObject',
+                  url: ogImgUrl,
+                },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: route.breadcrumbs.map((b, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  name: b.name,
+                  item: `${siteUrl}${b.path === '/' ? '/' : b.path}`,
+                })),
+              },
+            ];
+
+            if (route.path === '/') {
+              graph.push({
+                '@type': 'SoftwareApplication',
+                name: 'POP717',
+                alternateName: 'Pop 717',
+                applicationCategory: 'GameApplication',
+                operatingSystem: 'Android, iOS (Web App), Web',
+                inLanguage: ['en-IN', 'hi-IN'],
+                url: `${siteUrl}/app-download`,
+                image: ogImgUrl,
+                offers: {
+                  '@type': 'Offer',
+                  price: '0',
+                  priceCurrency: 'INR',
+                },
+                description: route.description,
+              });
+            } else if (route.ogType === 'article') {
+              graph.push({
+                '@type': 'Article',
+                headline: route.heading,
+                description: route.description,
+                image: [ogImgUrl],
+                datePublished: today,
+                dateModified: today,
+                inLanguage: 'en-IN',
+                mainEntityOfPage: {'@id': `${canonical}#webpage`},
+                author: {
+                  '@type': 'Organization',
+                  name: 'POP717 Hub',
+                  url: `${siteUrl}/`,
+                },
+                publisher: {
+                  '@id': `${siteUrl}/#organization`,
+                },
+              });
+            }
+
+            const headInjection = `<script id="prerendered-route-jsonld" type="application/ld+json">${JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'BreadcrumbList',
-              itemListElement: route.breadcrumbs.map((b, idx) => ({
-                '@type': 'ListItem',
-                position: idx + 1,
-                name: b.name,
-                item: `${siteUrl}${b.path === '/' ? '/' : b.path}`,
-              })),
-            };
+              '@graph': graph,
+            })}</script>`;
 
-            const headInjection = `<script id="prerendered-breadcrumb-jsonld" type="application/ld+json">${JSON.stringify(
-              breadcrumbSchema
-            )}</script>`;
+            const crumbsHtml = route.breadcrumbs
+              .map((b, idx) =>
+                idx === route.breadcrumbs.length - 1
+                  ? `<span>${escapeHtml(b.name)}</span>`
+                  : `<a href="${b.path}">${escapeHtml(b.name)}</a> &rsaquo; `
+              )
+              .join('');
 
-            const noscriptHtml = `<noscript><main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.6"><h1>${safeHeading}</h1><p>${safeSummary}</p><p><a href="/">POP717 Home</a> | <a href="/app-download">App Download</a> | <a href="/login">Login</a> | <a href="/register">Register</a> | <a href="/gift-code">Gift Code</a> | <a href="/deposit-withdrawal">Deposit &amp; Withdrawal</a> | <a href="/live-casino">Live Casino</a> | <a href="/agent">Agent Program</a> | <a href="/customer-care">Customer Care</a> | <a href="/all-apps">All Apps</a> | <a href="/blog">Blog</a></p></main></noscript>`;
+            const noscriptHtml = `<noscript><main style="max-width:860px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.65;color:#0f172a"><nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px">${crumbsHtml}</nav><h1>${safeHeading}</h1><p>${safeSummary}</p><hr style="margin:24px 0;border:none;border-top:1px solid #cbd5e1"/><nav aria-label="All POP717 pages" style="font-size:14px">${allLinksHtml}</nav></main></noscript>`;
 
             let html = template
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
@@ -127,12 +270,28 @@ export default defineConfig(() => {
                 `<meta property="og:url" content="${canonical}" />`
               )
               .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${ogImgUrl}" />`
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="${ogImgAlt}" />`
+              )
+              .replace(
                 /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
                 `<meta name="twitter:title" content="${safeTitle}" />`
               )
               .replace(
                 /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
                 `<meta name="twitter:description" content="${safeDesc}" />`
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${ogImgUrl}" />`
+              )
+              .replace(
+                /<meta\s+name="twitter:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image:alt" content="${ogImgAlt}" />`
               )
               .replace('<!--ROUTE_SEO_HEAD-->', headInjection)
               .replace('<!--ROUTE_NOSCRIPT-->', noscriptHtml);
@@ -146,30 +305,27 @@ export default defineConfig(() => {
             }
           }
 
-          // Write clean 404.html fallback for unknown routes on static hosts
+          // Write clean 404.html fallback for unknown routes on Vercel / static hosts
           const notFoundHtml = template
             .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found – POP717 Hub</title>')
             .replace(
               /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/>/,
               '<meta name="robots" content="noindex, follow" />'
             )
+            .replace(
+              /<meta\s+name="googlebot"\s+content="[\s\S]*?"\s*\/>/,
+              '<meta name="googlebot" content="noindex, follow" />'
+            )
             .replace('<!--ROUTE_SEO_HEAD-->', '')
             .replace('<!--ROUTE_NOSCRIPT-->', '');
           fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
-          // Regenerate dist/sitemap.xml straight from seoManifest.json so it never drifts
-          const today = '2026-12-28';
-          const sitemapXml = [
-            '<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-            ...routes.map(
-              (r) =>
-                `  <url>\n    <loc>${siteUrl}${r.path === '/' ? '/' : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
-            ),
-            '</urlset>',
-            '',
-          ].join('\n');
+          // Regenerate both dist/sitemap.xml and public/sitemap.xml with Google Image Sitemap tags
+          const sitemapXml = buildSitemapXml(siteUrl, routes, today);
           fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+          if (fs.existsSync(publicDir)) {
+            fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+          }
         },
       },
     ],

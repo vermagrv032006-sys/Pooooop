@@ -45,24 +45,23 @@ export function usePageSeo({ path, title, description, faqs, extraSchema, noinde
     const normalized = path === '/' ? '/' : path.replace(/\/+$/, '');
     const entry = seoManifest.find((r) => r.path === normalized);
 
-    const finalTitle = title ?? entry?.title ?? `${SITE_NAME} – POP717 Guide`;
+    const finalTitle = title ?? entry?.title ?? `${SITE_NAME} – POP717`;
     const finalDescription =
       description ??
       entry?.description ??
-      'Independent POP717 guide covering app download, login, gift codes, wallet steps, and live casino games.';
+      'POP717 app download, login, register, gift codes, wallet steps, live casino games, and agent rewards.';
     const canonical = `${SITE_URL}${normalized === '/' ? '/' : normalized}`;
     const ogType = entry?.ogType ?? 'website';
-    const ogImage = `${SITE_URL}${ASSETS.logo}`;
+    const ogImage = `${SITE_URL}${(entry as { ogImage?: string } | undefined)?.ogImage ?? ASSETS.logo}`;
+    const ogImageAlt = (entry as { ogImageAlt?: string } | undefined)?.ogImageAlt ?? `${finalTitle}`;
+    const robotsValue = noindex
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
     document.title = finalTitle;
     upsertMeta('name', 'description', finalDescription);
-    upsertMeta(
-      'name',
-      'robots',
-      noindex
-        ? 'noindex, follow'
-        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-    );
+    upsertMeta('name', 'robots', robotsValue);
+    upsertMeta('name', 'googlebot', robotsValue);
 
     upsertLink('canonical', canonical);
     upsertLink('alternate', canonical, 'en-IN');
@@ -74,11 +73,13 @@ export function usePageSeo({ path, title, description, faqs, extraSchema, noinde
     upsertMeta('property', 'og:description', finalDescription);
     upsertMeta('property', 'og:url', canonical);
     upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('property', 'og:image:alt', ogImageAlt);
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', finalTitle);
     upsertMeta('name', 'twitter:description', finalDescription);
     upsertMeta('name', 'twitter:image', ogImage);
+    upsertMeta('name', 'twitter:image:alt', ogImageAlt);
 
     const existing = document.getElementById('dynamic-route-jsonld');
     if (existing) existing.remove();
