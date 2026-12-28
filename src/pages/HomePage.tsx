@@ -124,7 +124,15 @@ const HOME_FAQS: FaqItem[] = [
     question: 'Can I use POP717 in Hindi?',
     plainAnswer:
       'Yes. Mine → Language switches the whole app between English and Hindi.',
-    answer: 'Yes. Mine → Language switches the whole app between English and Hindi.',
+    answer: (
+      <>
+        Yes. <strong>Mine → Language</strong> switches the whole app between English and Hindi. See our{' '}
+        <Link to="/blog/pop717-hindi-english-interface-tour" className="text-[#0D6EBD] font-semibold hover:underline">
+          Hindi &amp; English interface tour
+        </Link>
+        .
+      </>
+    ),
   },
   {
     question: 'How do I contact POP717 support?',
@@ -486,6 +494,8 @@ export function HomePage() {
                   <SafeImage
                     src={game.image}
                     alt={game.alt}
+                    width={450}
+                    height={600}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>
@@ -530,6 +540,8 @@ export function HomePage() {
                   <SafeImage
                     src={masterPoster.src}
                     alt={masterPoster.alt}
+                    width={960}
+                    height={1280}
                     className="w-full h-auto block object-cover"
                   />
                 </button>
@@ -546,17 +558,31 @@ export function HomePage() {
                   charts (Daily Salary, Extra 10% Bonus, Weekly, Monthly, VIP 1–11, and Invitation Rewards).
                 </p>
                 <div className="grid grid-cols-3 gap-2">
-                  {AGENT_POSTERS.slice(1, 4).map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setLightbox({ src: p.src, alt: p.alt, caption: p.caption })}
-                      className="overflow-hidden rounded-lg border border-amber-300/40 hover:border-amber-300 transition-transform hover:scale-105 cursor-zoom-in"
-                      aria-label={`Zoom ${p.title}`}
-                    >
-                      <SafeImage src={p.src} alt={p.alt} className="w-full h-16 object-cover" />
-                    </button>
-                  ))}
+                  {AGENT_POSTERS.slice(1, 4).map((p) => {
+                    const dims =
+                      p.id === 'daily-salary'
+                        ? { width: 921, height: 1280 }
+                        : p.id === 'extra-bonus'
+                        ? { width: 1280, height: 768 }
+                        : { width: 953, height: 1280 };
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setLightbox({ src: p.src, alt: p.alt, caption: p.caption })}
+                        className="overflow-hidden rounded-lg border border-amber-300/40 hover:border-amber-300 transition-transform hover:scale-105 cursor-zoom-in"
+                        aria-label={`Zoom ${p.title}`}
+                      >
+                        <SafeImage
+                          src={p.src}
+                          alt={p.alt}
+                          width={dims.width}
+                          height={dims.height}
+                          className="w-full h-16 object-cover"
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
                 <Link
                   to="/agent"

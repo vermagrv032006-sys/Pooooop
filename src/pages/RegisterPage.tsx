@@ -249,7 +249,21 @@ export function RegisterPage() {
           <NumberedStepList
             steps={[
               { title: 'Copy your numeric ID', body: 'Open Mine in the bottom-right corner and tap the copy icon next to ID.' },
-              { title: 'Pick your language', body: 'Go to Mine → Language to choose English or Hindi.' },
+              {
+                title: 'Pick your language',
+                body: (
+                  <>
+                    Go to <strong>Mine → Language</strong> to choose English or Hindi. See the{' '}
+                    <Link
+                      to="/blog/pop717-hindi-english-interface-tour"
+                      className="text-[#0D6EBD] font-semibold hover:underline"
+                    >
+                      Hindi &amp; English interface tour
+                    </Link>
+                    .
+                  </>
+                ),
+              },
               { title: 'Check the Events tab', body: 'Inspect VIP, History, and Pending to see any welcome reward terms and play-through requirements.' },
               {
                 title: 'Review wallet rules before depositing',

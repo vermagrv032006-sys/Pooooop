@@ -233,6 +233,8 @@ export function Layout({ children }: LayoutProps) {
                     alt="POP717 logo"
                     width={40}
                     height={40}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="relative h-10 w-10 rounded-[10px] object-cover border border-amber-300/90 transition-transform duration-200 group-hover:scale-105"
                   />

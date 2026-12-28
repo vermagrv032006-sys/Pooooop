@@ -130,6 +130,8 @@ export function LiveCasinoPage() {
                   <SafeImage
                     src={game.image}
                     alt={game.alt}
+                    width={450}
+                    height={600}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>

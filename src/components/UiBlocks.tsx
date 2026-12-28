@@ -199,6 +199,8 @@ export function HeroBanner({
                 alt="POP717 official logo emblem"
                 width={128}
                 height={128}
+                decoding="sync"
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 className="relative h-28 w-28 lg:h-32 lg:w-32 rounded-2xl object-cover border-2 border-amber-300/80 shadow-xl"
               />
@@ -386,11 +388,24 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   eager?: boolean;
+  width?: number;
+  height?: number;
+  fetchPriority?: 'high' | 'low' | 'auto';
   onClick?: () => void;
   fallbackLabel?: string;
 }
 
-export function SafeImage({ src, alt, className = '', eager = false, onClick, fallbackLabel }: SafeImageProps) {
+export function SafeImage({
+  src,
+  alt,
+  className = '',
+  eager = false,
+  width,
+  height,
+  fetchPriority,
+  onClick,
+  fallbackLabel,
+}: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -409,7 +424,11 @@ export function SafeImage({ src, alt, className = '', eager = false, onClick, fa
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       onClick={onClick}
@@ -465,6 +484,7 @@ export function ImageLightbox({
         <img
           src={image.src}
           alt={image.alt}
+          decoding="async"
           referrerPolicy="no-referrer"
           className="max-h-[78vh] w-auto rounded-xl object-contain shadow-2xl"
         />

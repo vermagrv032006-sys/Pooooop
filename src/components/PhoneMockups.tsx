@@ -82,7 +82,10 @@ export function RealPhoneFrame({
           <SafeImage
             src={screen.src}
             alt={screen.alt}
+            width={501}
+            height={968}
             eager={screenKey === 'home'}
+            fetchPriority={screenKey === 'home' ? 'high' : undefined}
             className="w-full h-auto block object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </button>

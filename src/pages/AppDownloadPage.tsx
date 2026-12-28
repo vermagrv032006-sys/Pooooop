@@ -62,23 +62,8 @@ const FAQS: FaqItem[] = [
 export function AppDownloadPage() {
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const faqSchema = useMemo(() => FAQS.map((f) => ({ question: f.question, answer: f.plainAnswer })), []);
-  const howToSchema = useMemo(
-    () => [
-      {
-        '@type': 'HowTo',
-        name: 'How to install POP717 on Android',
-        step: [
-          { '@type': 'HowToStep', name: 'Open the official POP717 web app', text: 'Visit POP717 in Chrome on your Android phone.' },
-          { '@type': 'HowToStep', name: 'Tap Install on the top bar', text: 'Select the Install button inside the Download our APP banner.' },
-          { '@type': 'HowToStep', name: 'Allow browser installs', text: 'If prompted, enable Install unknown apps only for Chrome, then confirm.' },
-          { '@type': 'HowToStep', name: 'Launch and sign in', text: 'Open the installed POP717 icon and turn off unknown-app permission afterward.' },
-        ],
-      },
-    ],
-    []
-  );
 
-  usePageSeo({ path: '/app-download', faqs: faqSchema, extraSchema: howToSchema });
+  usePageSeo({ path: '/app-download', faqs: faqSchema });
 
   return (
     <div className="mx-auto max-w-[1000px] px-4 sm:px-6 pt-7 sm:pt-9 space-y-12">
@@ -189,6 +174,16 @@ export function AppDownloadPage() {
               ['Google Play Protect', 'No malware warning during scan', 'Explicitly asks you to disable Play Protect permanently'],
             ]}
           />
+          <p className="mt-4 text-sm text-slate-600">
+            Learn how to spot look-alike sites in our guide:{' '}
+            <Link
+              to="/blog/spot-fake-pop717-gift-code-and-apk-sites"
+              className="text-[#0D6EBD] font-semibold hover:underline"
+            >
+              How to Spot Fake POP717 Gift Code &amp; APK Sites
+            </Link>
+            .
+          </p>
         </section>
       </RevealSection>
 

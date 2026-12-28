@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import { BLOG_POSTS, getBlogPost } from '../data/blogPosts';
+import seoManifest from '../data/seoManifest.json';
 import { ASSETS, LAST_UPDATED, SITE_NAME, SITE_URL } from '../data/siteConfig';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { BottomCtaBanner, HeroBanner, RevealSection, SectionHeading } from '../components/UiBlocks';
@@ -113,20 +114,23 @@ export function BlogPostPage() {
 
   const articleSchema = useMemo(() => {
     if (!post) return undefined;
+    const url = `${SITE_URL}/blog/${post.slug}`;
+    const manifestEntry = seoManifest.find((r) => r.path === `/blog/${post.slug}`) as
+      | { ogImage?: string }
+      | undefined;
+    const imageUrl = `${SITE_URL}${manifestEntry?.ogImage ?? ASSETS.logo}`;
     return [
       {
         '@type': 'Article',
         headline: post.title,
         description: post.excerpt,
+        image: [imageUrl],
         datePublished: post.isoDate,
         dateModified: '2026-12-28',
-        author: { '@type': 'Organization', name: SITE_NAME },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_NAME,
-          logo: { '@type': 'ImageObject', url: `${SITE_URL}${ASSETS.logo}` },
-        },
-        mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+        inLanguage: 'en-IN',
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
       },
     ];
   }, [post]);

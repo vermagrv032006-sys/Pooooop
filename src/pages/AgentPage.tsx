@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ZoomIn } from 'lucide-react';
 import {
   AGENT_POSTERS,
@@ -61,6 +62,15 @@ const FAQS: FaqItem[] = [
   },
 ];
 
+const POSTER_DIMS: Record<string, { width: number; height: number }> = {
+  '/assets/aistudio/20261228_115324_25c3b7aa.jpg': { width: 960, height: 1280 },
+  '/assets/aistudio/20261228_115336_2c2245d6.jpg': { width: 921, height: 1280 },
+  '/assets/aistudio/20261228_115337_acb44a71.jpg': { width: 1280, height: 768 },
+  '/assets/aistudio/20261228_115339_72871bf1.jpg': { width: 953, height: 1280 },
+  '/assets/aistudio/20261228_115341_c4034d31.jpg': { width: 953, height: 1280 },
+  '/assets/aistudio/20261228_115342_2d7f3843.jpg': { width: 1105, height: 1280 },
+};
+
 function PosterCard({
   poster,
   onZoom,
@@ -68,6 +78,7 @@ function PosterCard({
   poster: (typeof AGENT_POSTERS)[number];
   onZoom: (image: LightboxImage) => void;
 }) {
+  const dims = POSTER_DIMS[poster.src];
   return (
     <figure className="poster-frame group overflow-hidden rounded-2xl border-2 border-purple-200/80 bg-white shadow-sm">
       <button
@@ -79,6 +90,8 @@ function PosterCard({
         <SafeImage
           src={poster.src}
           alt={poster.alt}
+          width={dims?.width}
+          height={dims?.height}
           className="w-full h-auto block object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
@@ -244,7 +257,14 @@ export function AgentPage() {
               />
               <p className="text-xs text-slate-600 leading-relaxed">
                 Meet both member &amp; deposit targets; at least 10% must be first-time depositors; team betting turnover
-                must reach ≥3x total deposit; approved salary can be withdrawn directly.
+                must reach ≥3x total deposit; approved salary can be withdrawn directly. Read our detailed breakdown in{' '}
+                <Link
+                  to="/blog/pop717-agent-daily-salary-explained"
+                  className="text-[#0D6EBD] font-semibold hover:underline"
+                >
+                  POP717 Agent Daily Salary Explained
+                </Link>
+                .
               </p>
             </div>
           </div>

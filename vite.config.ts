@@ -88,28 +88,37 @@ function buildSitemapXml(siteUrl: string, routes: SeoManifestEntry[], lastmod: s
   ].join('\n');
 }
 
+const IMAGE_META: Record<string, {type: string; width: string; height: string}> = {
+  '/assets/aistudio/20261228_122803_47bed763.jpg': {type: 'image/jpeg', width: '640', height: '640'},
+  '/assets/aistudio/pop-home_9b35b437.webp': {type: 'image/webp', width: '501', height: '968'},
+  '/assets/aistudio/pop-menu_b6a82e56.webp': {type: 'image/webp', width: '501', height: '968'},
+  '/assets/aistudio/pop-vip_b6aac72b.webp': {type: 'image/webp', width: '501', height: '968'},
+  '/assets/aistudio/pop-events_e8df49c4.webp': {type: 'image/webp', width: '501', height: '968'},
+  '/assets/aistudio/pop-game-c-88-diamond_103ff584.webp': {type: 'image/webp', width: '450', height: '600'},
+  '/assets/aistudio/pop-game-wild-koi_cc71bd42.webp': {type: 'image/webp', width: '450', height: '600'},
+  '/assets/aistudio/pop-game-king-777_e5639655.webp': {type: 'image/webp', width: '450', height: '600'},
+  '/assets/aistudio/pop-game-gold-panda_c4169c1b.webp': {type: 'image/webp', width: '450', height: '600'},
+  '/assets/aistudio/20261228_115324_25c3b7aa.jpg': {type: 'image/jpeg', width: '960', height: '1280'},
+  '/assets/aistudio/20261228_115336_2c2245d6.jpg': {type: 'image/jpeg', width: '921', height: '1280'},
+  '/assets/aistudio/20261228_115337_acb44a71.jpg': {type: 'image/jpeg', width: '1280', height: '768'},
+  '/assets/aistudio/20261228_115339_72871bf1.jpg': {type: 'image/jpeg', width: '953', height: '1280'},
+  '/assets/aistudio/20261228_115341_c4034d31.jpg': {type: 'image/jpeg', width: '953', height: '1280'},
+  '/assets/aistudio/20261228_115342_2d7f3843.jpg': {type: 'image/jpeg', width: '1105', height: '1280'},
+};
+
+const BLOG_PUBLISH_DATES: Record<string, string> = {
+  '/blog/colour-trading-vs-casino-apps': '2026-12-20',
+  '/blog/pop717-agent-daily-salary-explained': '2026-12-22',
+  '/blog/spot-fake-pop717-gift-code-and-apk-sites': '2026-12-24',
+  '/blog/understanding-play-through-before-withdrawing': '2026-12-26',
+  '/blog/pop717-hindi-english-interface-tour': '2026-12-27',
+};
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
       // Pre-renders one static HTML entry per SEO route with tailored title,
       // meta description, canonical, hreflang, per-route OpenGraph/Twitter image,
       // WebPage + BreadcrumbList + Article/SoftwareApplication JSON-LD, and rich
@@ -152,8 +161,11 @@ export default defineConfig(() => {
             const safeDesc = escapeHtml(route.description);
             const safeHeading = escapeHtml(route.heading);
             const safeSummary = escapeHtml(route.summary);
-            const ogImgUrl = `${siteUrl}${route.ogImage ?? defaultImg}`;
+            const ogImgPath = route.ogImage ?? defaultImg;
+            const ogImgUrl = `${siteUrl}${ogImgPath}`;
             const ogImgAlt = escapeHtml(route.ogImageAlt ?? `${route.heading} – POP717`);
+            const ogImgMeta = IMAGE_META[ogImgPath] ?? IMAGE_META[defaultImg];
+            const datePublished = BLOG_PUBLISH_DATES[route.path] ?? today;
 
             const graph: Record<string, unknown>[] = [
               {
@@ -163,7 +175,7 @@ export default defineConfig(() => {
                 name: route.title,
                 description: route.description,
                 inLanguage: 'en-IN',
-                datePublished: today,
+                datePublished,
                 dateModified: today,
                 isPartOf: {'@id': `${siteUrl}/#website`},
                 primaryImageOfPage: {
@@ -205,7 +217,7 @@ export default defineConfig(() => {
                 headline: route.heading,
                 description: route.description,
                 image: [ogImgUrl],
-                datePublished: today,
+                datePublished,
                 dateModified: today,
                 inLanguage: 'en-IN',
                 mainEntityOfPage: {'@id': `${canonical}#webpage`},
@@ -274,6 +286,18 @@ export default defineConfig(() => {
                 `<meta property="og:image" content="${ogImgUrl}" />`
               )
               .replace(
+                /<meta\s+property="og:image:type"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:type" content="${ogImgMeta.type}" />`
+              )
+              .replace(
+                /<meta\s+property="og:image:width"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:width" content="${ogImgMeta.width}" />`
+              )
+              .replace(
+                /<meta\s+property="og:image:height"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:height" content="${ogImgMeta.height}" />`
+              )
+              .replace(
                 /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
                 `<meta property="og:image:alt" content="${ogImgAlt}" />`
               )
@@ -306,8 +330,13 @@ export default defineConfig(() => {
           }
 
           // Write clean 404.html fallback for unknown routes on Vercel / static hosts
+          // (no canonical/hreflang/og:url pointing back to the homepage).
           const notFoundHtml = template
             .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found – POP717 Hub</title>')
+            .replace(
+              /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+              '<meta name="description" content="The requested page could not be found on pop717game.cv." />'
+            )
             .replace(
               /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/>/,
               '<meta name="robots" content="noindex, follow" />'
@@ -316,8 +345,15 @@ export default defineConfig(() => {
               /<meta\s+name="googlebot"\s+content="[\s\S]*?"\s*\/>/,
               '<meta name="googlebot" content="noindex, follow" />'
             )
+            .replace(/\s*<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/, '')
+            .replace(/\s*<link\s+rel="alternate"\s+hreflang="en-IN"\s+href="[\s\S]*?"\s*\/>/, '')
+            .replace(/\s*<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[\s\S]*?"\s*\/>/, '')
+            .replace(/\s*<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/>/, '')
             .replace('<!--ROUTE_SEO_HEAD-->', '')
-            .replace('<!--ROUTE_NOSCRIPT-->', '');
+            .replace(
+              '<!--ROUTE_NOSCRIPT-->',
+              `<noscript><main style="max-width:720px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif"><h1>Page not found</h1><p>Return to <a href="/">POP717 Home</a>.</p></main></noscript>`
+            );
           fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
           // Regenerate both dist/sitemap.xml and public/sitemap.xml with Google Image Sitemap tags

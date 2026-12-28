@@ -141,6 +141,16 @@ export function GiftCodePage() {
               ['Data requested', 'Code string only', 'Asks for OTP, password, or screen-share'],
             ]}
           />
+          <p className="mt-4 text-sm text-slate-600">
+            Read the full safety checklist:{' '}
+            <Link
+              to="/blog/spot-fake-pop717-gift-code-and-apk-sites"
+              className="text-[#0D6EBD] font-semibold hover:underline"
+            >
+              How to Spot Fake POP717 Gift Code &amp; APK Sites
+            </Link>
+            .
+          </p>
         </section>
       </RevealSection>
 

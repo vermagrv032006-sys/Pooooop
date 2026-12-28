@@ -142,6 +142,16 @@ export function CustomerCarePage() {
               ['Asks you to install AnyDesk or TeamViewer', 'Remote-control apps let scammers take over your banking and UPI apps'],
             ]}
           />
+          <p className="mt-4 text-sm text-slate-600">
+            See also:{' '}
+            <Link
+              to="/blog/spot-fake-pop717-gift-code-and-apk-sites"
+              className="text-[#0D6EBD] font-semibold hover:underline"
+            >
+              How to Spot Fake POP717 Gift Code &amp; APK Sites
+            </Link>
+            .
+          </p>
         </section>
       </RevealSection>
 
