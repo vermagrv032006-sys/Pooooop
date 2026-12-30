@@ -71,7 +71,7 @@ export function usePageSeo({ path, title, description, faqs, extraSchema, noinde
     const finalDescription =
       description ??
       entry?.description ??
-      'POP717 app download, login, register, gift codes, wallet steps, live casino games, and agent rewards.';
+      'POP717 (Pop 717) app download, login, register, gift codes, colour trading, wallet steps, 2,785+ games, and agent rewards.';
     const canonical = `${SITE_URL}${normalized === '/' ? '/' : normalized}`;
     const ogType = entry?.ogType ?? 'website';
     const ogImagePath = (entry as { ogImage?: string } | undefined)?.ogImage ?? ASSETS.logo;

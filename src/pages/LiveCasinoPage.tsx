@@ -22,7 +22,7 @@ const TOC = [
   { id: 'live-tables', label: 'Live Dealer Tables, Crash & Cards' },
   { id: 'featured', label: 'Featured POP717 Game Artwork' },
   { id: 'studios', label: 'All 24 Game Studios (Searchable)' },
-  { id: 'faq', label: 'Live Casino & Games FAQ' },
+  { id: 'faq', label: 'POP717 Games FAQ' },
 ];
 
 const CATEGORY_FILTERS = ['All', 'Slots', 'Live', 'Fishing', 'Crash', 'Cards'] as const;
@@ -73,9 +73,9 @@ export function LiveCasinoPage() {
     <div className="mx-auto max-w-[1000px] px-4 sm:px-6 pt-7 sm:pt-9 space-y-12">
       <HeroBanner
         showLogo
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Live Casino & Games' }]}
-        title="POP717 Live Casino & 2,785+ Games Directory"
-        subtitle="Explore POP717’s 138 live dealer tables, Spribe & InOut crash games, Teen Patti, Andar Bahar, fishing titles, and a searchable breakdown of all 24 studios."
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'All Games' }]}
+        title="POP717 Games Directory: Colour Trading, Slots & Live Tables"
+        subtitle="Explore all 2,785+ POP717 (Pop 717) games across 24 studios—including colour trading style rounds, Spribe & InOut crash games, Teen Patti, Andar Bahar, fishing titles, and 138 live tables."
         meta={`Updated ${LAST_UPDATED} · 24 studios · 2,785+ games · 138 live tables`}
       />
 
@@ -207,7 +207,7 @@ export function LiveCasinoPage() {
 
       <RevealSection>
         <section aria-labelledby="faq">
-          <SectionHeading number="05" id="faq" title="Live Casino & Games FAQ" />
+          <SectionHeading number="05" id="faq" title="POP717 Games FAQ" />
           <FaqAccordion items={FAQS} />
         </section>
       </RevealSection>

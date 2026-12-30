@@ -1,15 +1,15 @@
 [
   {
     "path": "/",
-    "title": "POP717 – App Download, Login, Gift Code & Games 2026",
-    "description": "POP717 on pop717game.cv: Android APK & iPhone download, login, register, ₹999 signup bonus, gift codes, 2,785+ games, live casino & agent rewards.",
+    "title": "POP717 – Pop 717 App Download, Login, Gift Code & Games 2026",
+    "description": "POP717 (Pop 717) on pop717game.cv: app download, login, register, ₹999 bonus, gift code, colour trading, 2,785+ games & agent rewards.",
     "priority": "1.0",
     "changefreq": "daily",
     "ogType": "website",
     "ogImage": "/assets/aistudio/20261228_122803_47bed763.jpg",
     "ogImageAlt": "POP717 official logo",
-    "heading": "POP717: App Download, Login, Gift Code & Games",
-    "summary": "POP717 slots and live-casino app covering 2,785 games from 24 studios, 138 live dealer tables, Android APK & iPhone setup, username login, gift codes, deposit & withdrawal, and agent rewards.",
+    "heading": "POP717 – Pop 717 App Download, Login, Gift Code & Games",
+    "summary": "POP717 (Pop 717) colour trading and online game hub covering 2,785+ games from 24 studios, Android APK & iPhone setup, username login, ₹999 bonus, gift codes, deposit & withdrawal, and agent rewards.",
     "breadcrumbs": [
       { "name": "Home", "path": "/" }
     ]
@@ -96,18 +96,18 @@
   },
   {
     "path": "/live-casino",
-    "title": "POP717 Live Casino – 138 Tables, Crash, Cards & Fishing",
-    "description": "Explore POP717’s 2,785+ games across 24 studios: 138 live dealer tables, Spribe & InOut crash games, Teen Patti, Andar Bahar, slots, and fishing titles.",
+    "title": "POP717 Games – Colour Trading, Slots, Crash & 138 Tables",
+    "description": "Browse all 2,785+ POP717 (Pop 717) games across 24 studios: colour trading style rounds, crash games, Teen Patti, slots, fishing & 138 live tables.",
     "priority": "0.9",
     "changefreq": "weekly",
     "ogType": "article",
     "ogImage": "/assets/aistudio/pop-game-king-777_e5639655.webp",
-    "ogImageAlt": "King-777 featured slot game on POP717",
-    "heading": "POP717 Live Casino & 2,785+ Games Directory",
-    "summary": "Searchable breakdown of all 24 POP717 game studios, live dealer tables, crash games, Indian card rooms, and featured slot titles.",
+    "ogImageAlt": "King-777 featured game on POP717",
+    "heading": "POP717 Games Directory: Colour Trading, Slots & Live Tables",
+    "summary": "Searchable directory of all 24 POP717 (Pop 717) game studios covering colour trading style games, crash rounds, Indian card rooms, fishing, slots, and 138 live tables.",
     "breadcrumbs": [
       { "name": "Home", "path": "/" },
-      { "name": "Live Casino", "path": "/live-casino" }
+      { "name": "All Games", "path": "/live-casino" }
     ]
   },
   {

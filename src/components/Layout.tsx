@@ -252,8 +252,8 @@ export function Layout({ children }: LayoutProps) {
                 </span>
               </Link>
               <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
-                <span className="text-slate-200 font-semibold">{SITE_DOMAIN}</span> — POP717 app download, login,
-                register, gift codes, deposit &amp; withdrawal, live casino games, and agent rewards for India.
+                <span className="text-slate-200 font-semibold">{SITE_DOMAIN}</span> — POP717 (Pop 717) app download,
+                login, register, gift codes, deposit &amp; withdrawal, colour trading, 2,785+ games, and agent rewards.
               </p>
               <p className="text-xs text-slate-400">
                 18+ only · Real-money games carry financial risk · Help: Tele-MANAS 14416

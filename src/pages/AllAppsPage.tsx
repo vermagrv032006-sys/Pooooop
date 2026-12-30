@@ -22,8 +22,8 @@ const FAQS: FaqItem[] = [
   },
   {
     question: 'What is the main difference between POP717 and DM Play or 51 Game?',
-    plainAnswer: 'POP717 focuses on a large multi-studio slots and live-casino catalog (~2,785 games across 24 studios) with username login, whereas DM Play and 51 Game emphasize WinGo/K3/5D colour prediction rounds with phone-number login.',
-    answer: 'POP717 focuses on a large multi-studio slots and live-casino catalog (~2,785 games across 24 studios) with username login, whereas DM Play and 51 Game emphasize WinGo/K3/5D colour prediction rounds with phone-number login.',
+    plainAnswer: 'POP717 (Pop 717) combines colour trading style rounds with a large 24-studio catalog (~2,785 games including crash, cards, slots, fishing, and live tables) using username login, whereas DM Play and 51 Game focus primarily on WinGo/K3/5D timer rounds with phone-number login.',
+    answer: 'POP717 (Pop 717) combines colour trading style rounds with a large 24-studio catalog (~2,785 games including crash, cards, slots, fishing, and live tables) using username login, whereas DM Play and 51 Game focus primarily on WinGo/K3/5D timer rounds with phone-number login.',
   },
   {
     question: 'Which app is safest to use?',

@@ -21,7 +21,7 @@ export function AboutPage() {
         showLogo
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]}
         title={`About ${SITE_DOMAIN}`}
-        subtitle="An independent, plain-language documentation hub covering POP717 app download, login, registration, gift codes, wallet rules, live casino, and agent rewards."
+        subtitle="An independent, plain-language documentation hub covering POP717 (Pop 717) app download, login, registration, gift codes, wallet rules, colour trading, 2,785+ games, and agent rewards."
         meta={`Last reviewed ${LAST_UPDATED}`}
       />
 

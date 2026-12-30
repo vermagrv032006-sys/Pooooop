@@ -43,15 +43,15 @@ const HOME_TOC = [
 
 const STARTING_POINTS = [
   {
-    title: 'I want slots',
-    description: 'Start with PG or JILI—two of the biggest studios—at the lowest stake.',
-    cta: 'Slots & Live Casino',
+    title: 'I want colour & instant games',
+    description: 'Explore POP717 colour trading style rounds, PG, JILI, and crash games at low stakes.',
+    cta: 'Browse All Games',
     to: '/live-casino',
   },
   {
     title: 'I want live tables',
     description: '138 real-dealer tables: start with baccarat or dragon tiger.',
-    cta: 'Live Casino Guide',
+    cta: 'Games & Tables Guide',
     to: '/live-casino#live-tables',
   },
   {
@@ -72,9 +72,9 @@ const HOME_FAQS: FaqItem[] = [
   {
     question: 'What is POP717?',
     plainAnswer:
-      'POP717 (often typed Pop 717) is an Indian online gaming app with about 2,785 games from 24 studios, 138 live dealer tables, crash games such as Aviator, card games such as Teen Patti, and fishing. It runs in English and Hindi.',
+      'POP717 (often typed Pop 717) is an Indian colour trading and online gaming app with about 2,785 games from 24 studios, crash games such as Aviator, Teen Patti, fishing, slots, and 138 live tables. It runs in English and Hindi.',
     answer:
-      'POP717 (often typed Pop 717) is an Indian online gaming app with about 2,785 games from 24 studios, 138 live dealer tables, crash games such as Aviator, card games such as Teen Patti, and fishing. It runs in English and Hindi.',
+      'POP717 (often typed Pop 717) is an Indian colour trading and online gaming app with about 2,785 games from 24 studios, crash games such as Aviator, Teen Patti, fishing, slots, and 138 live tables. It runs in English and Hindi.',
   },
   {
     question: 'Is POP717 free to join?',
@@ -174,7 +174,7 @@ export function HomePage() {
           priceCurrency: 'INR',
         },
         description:
-          'POP717 slots and live-casino app with 2,785+ games across 24 studios, 138 live dealer tables, and INR wallet support.',
+          'POP717 (Pop 717) colour trading and online gaming app with 2,785+ games across 24 studios, crash games, slots, 138 live tables, and INR wallet support.',
       },
     ],
     []
@@ -196,8 +196,8 @@ export function HomePage() {
       {/* Crisp royal blue Hero Banner matching pop717.net.in + official POP717 emblem + glowing CTAs */}
       <HeroBanner
         showLogo
-        title="POP717: App Download, Login, Gift Code & Games"
-        subtitle="Explore 2,785+ games across 24 studios, 138 live dealer tables, signup bonus up to ₹999, gift codes, and daily agent rewards — all in English & Hindi."
+        title="POP717 – Pop 717 App Download, Login, Gift Code & Games"
+        subtitle="Your complete POP717 (Pop 717) guide for colour trading & 2,785+ games across 24 studios, ₹999 signup bonus, gift codes, and daily agent rewards in English & Hindi."
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link
@@ -223,8 +223,9 @@ export function HomePage() {
       <RevealSection immediate>
         <section className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.7] text-slate-700">
           <p>
-            <strong className="text-slate-900">POP717</strong> is a slots-and-live-casino app for players in India: about
-            2,785 games from 24 studios,{' '}
+            <strong className="text-slate-900">POP717</strong> (also searched as{' '}
+            <strong className="text-slate-900">Pop 717</strong>) is an Indian colour trading and online gaming app with
+            about 2,785 games from 24 studios,{' '}
             <Link to="/live-casino" className="text-[#0D6EBD] font-semibold hover:underline underline-offset-2">
               138 live dealer
             </Link>{' '}
@@ -255,7 +256,7 @@ export function HomePage() {
             </Link>
             , the{' '}
             <Link to="/live-casino" className="text-[#0D6EBD] font-semibold hover:underline underline-offset-2">
-              POP717 live casino guide
+              POP717 games directory
             </Link>
             ,{' '}
             <Link to="/customer-care" className="text-[#0D6EBD] font-semibold hover:underline underline-offset-2">
@@ -308,7 +309,7 @@ export function HomePage() {
             caption="POP717 quick summary table"
             headers={['Question', 'Short answer']}
             rows={[
-              ['What is it?', 'An online gaming app: slots, live casino, crash, cards, fishing'],
+              ['What is it?', 'An online colour trading & gaming app: crash, cards, slots, fishing & live tables'],
               ['Where?', `${SITE_DOMAIN}, or the installed Android / iPhone app`],
               ['How do I sign in?', 'Username + password'],
               ['Welcome reward?', 'Signup bonus up to ₹999, shown in Events'],
@@ -468,9 +469,9 @@ export function HomePage() {
           <p className="text-[15px] text-slate-700 leading-relaxed">
             Together that is about <strong className="text-slate-900">2,785 games</strong>. The{' '}
             <Link to="/live-casino" className="text-[#0D6EBD] font-semibold hover:underline">
-              POP717 live casino page
+              POP717 games directory
             </Link>{' '}
-            covers the 138 live tables, crash games and fishing in detail.
+            covers colour trading style rounds, crash games, fishing, and all 138 live tables in detail.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

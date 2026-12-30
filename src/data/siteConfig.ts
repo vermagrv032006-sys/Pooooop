@@ -33,7 +33,7 @@ export const PRIMARY_NAV = [
   { label: 'Register', to: '/register' },
   { label: 'Gift Code', to: '/gift-code' },
   { label: 'Withdrawal', to: '/deposit-withdrawal' },
-  { label: 'Live Casino', to: '/live-casino' },
+  { label: 'All Games', to: '/live-casino' },
   { label: 'All Apps', to: '/all-apps' },
 ] as const;
 
@@ -71,8 +71,8 @@ export const EXPLORE_CARDS = [
     to: '/deposit-withdrawal',
   },
   {
-    title: 'POP717 Live Casino',
-    subtitle: '138 live tables, crash games, cards & fishing',
+    title: 'POP717 All Games',
+    subtitle: 'Colour trading, slots, crash, cards, fishing & 138 tables',
     to: '/live-casino',
   },
   {
@@ -102,7 +102,7 @@ export const FOOTER_COLUMNS = {
     { label: 'Deposit & Withdrawal', to: '/deposit-withdrawal' },
   ],
   explore: [
-    { label: 'Live Casino & Games', to: '/live-casino' },
+    { label: 'All Games Directory', to: '/live-casino' },
     { label: 'POP717 Agent', to: '/agent' },
     { label: 'POP717 Customer Care', to: '/customer-care' },
     { label: 'All Apps', to: '/all-apps' },
@@ -350,7 +350,7 @@ export const GLOSSARY_ITEMS = [
 export const APP_COMPARISON = [
   {
     app: 'POP717',
-    focus: 'Slots, Live Casino, Crash & Fishing',
+    focus: 'Colour Trading, Slots, Crash & Live Tables',
     catalog: '~2,785 games (24 studios)',
     login: 'Username + Password',
     currency: 'INR (₹)',
